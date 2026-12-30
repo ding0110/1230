@@ -1,8 +1,8 @@
 {
-  "name": "personal-booking-site",
+  "name": "bluetime-personal-booking-system",
   "version": "1.0.0",
-  "private": true,
-  "description": "藍白色個人服務預約系統，含 Gemini AI 助理",
-  "scripts": { "start": "node server.js" },
+  "description": "BlueTime 個人服務預約系統",
+  "main": "server.js",
+  "scripts": { "start": "node server.js", "dev": "node server.js" },
   "engines": { "node": ">=18" }
 }
