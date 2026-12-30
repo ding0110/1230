@@ -1,0 +1,81 @@
+<!doctype html>
+<html lang="zh-Hant">
+<head>
+  <meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#155eef">
+  <title>BlueTime｜個人服務預約</title>
+  <link rel="stylesheet" href="/style.css">
+</head>
+<body>
+<header class="topbar">
+  <a class="brand" href="#"><span class="brandmark">B</span><span id="brandName">BlueTime 預約</span></a>
+  <nav><a href="#services">服務項目</a><a href="#booking">立即預約</a><button class="nav-admin" id="adminOpen">管理員</button></nav>
+</header>
+<main>
+  <section class="hero">
+    <div class="hero-copy">
+      <span class="eyebrow"><span class="dot"></span> SIMPLE · SMART · BOOKING</span>
+      <h1>你的時間，<br><span>由你安排。</span></h1>
+      <p id="tagline">把時間留給重要的事</p>
+      <a class="primary-btn" href="#booking">開始預約 <span>→</span></a>
+      <div class="hero-note"><span>✓</span> 線上預約　<span>✓</span> 即時時段檢查　<span>✓</span> 簡單又方便</div>
+    </div>
+    <div class="hero-art">
+      <div class="orb orb-one"></div><div class="orb orb-two"></div>
+      <div class="calendar-card">
+        <div class="cal-top"><span>YOUR SCHEDULE</span><span class="cal-icon">▦</span></div>
+        <div class="cal-month">預約行程</div>
+        <div class="cal-grid"><i>日</i><i>一</i><i>二</i><i>三</i><i>四</i><i>五</i><i>六</i>
+          <b>1</b><b>2</b><b>3</b><b class="selected">4</b><b>5</b><b>6</b><b>7</b>
+          <b>8</b><b>9</b><b>10</b><b>11</b><b>12</b><b>13</b><b>14</b>
+        </div>
+        <div class="cal-event"><span class="event-dot"></span><div><strong>專屬預約時段</strong><small>準備好迎接新的一天</small></div><span class="event-check">✓</span></div>
+      </div>
+      <div class="float-chip"><span>✦</span> Easy booking</div>
+    </div>
+  </section>
+
+  <section class="section" id="services">
+    <div class="section-heading"><div><span class="eyebrow">OUR SERVICES</span><h2>選擇適合你的服務</h2></div><p>透明的服務資訊，讓預約更簡單。</p></div>
+    <div class="service-grid" id="serviceGrid"></div>
+  </section>
+
+  <section class="booking-section" id="booking">
+    <div class="section-heading"><div><span class="eyebrow">MAKE A BOOKING</span><h2>預約你的專屬時段</h2></div><p>填寫資料並選擇方便的日期與時間。</p></div>
+    <div class="booking-layout">
+      <form id="bookingForm" class="booking-card">
+        <div class="form-title"><span class="step">01</span><div><h3>預約資料</h3><p>請填寫以下資訊</p></div></div>
+        <label>服務項目<select id="service" required></select></label>
+        <div class="form-row"><label>預約日期<input id="date" type="date" required></label><label>預約時間<select id="time" required><option value="">先選擇日期</option></select></label></div>
+        <div class="form-row"><label>姓名<input id="name" maxlength="60" placeholder="請輸入姓名" required></label><label>聯絡方式<input id="contact" maxlength="100" placeholder="電話或 Email" required></label></div>
+        <label>備註（選填）<textarea id="note" maxlength="500" rows="3" placeholder="有其他需求可以在這裡告訴我們"></textarea></label>
+        <div class="consent"><input type="checkbox" id="agree" required><span>我確認資料正確，並同意將資料用於本次預約聯繫。</span></div>
+        <button class="primary-btn full" type="submit" id="submitBooking">確認預約 <span>→</span></button>
+        <p class="privacy-note">請勿填寫身分證字號、銀行資料或其他不必要的敏感資訊。</p>
+        <div id="bookingMessage" class="message" role="status"></div>
+      </form>
+      <aside class="booking-aside">
+        <div class="aside-icon">✦</div><h3>預約流程很簡單</h3>
+        <div class="process"><b>1</b><div><strong>選擇服務</strong><small>挑選最符合需求的項目</small></div></div>
+        <div class="process"><b>2</b><div><strong>選擇時間</strong><small>查看可預約日期與時段</small></div></div>
+        <div class="process"><b>3</b><div><strong>送出資料</strong><small>取得專屬預約編號</small></div></div>
+        <div class="help-box"><strong>需要先詢問嗎？</strong><p>可以使用右下角 AI 助理詢問服務與預約流程。</p></div>
+      </aside>
+    </div>
+  </section>
+
+  <section class="ai-strip"><div class="ai-symbol">✧</div><div><span class="eyebrow">AI BOOKING ASSISTANT</span><h2>預約前有問題？</h2><p>開啟右下角 AI 助理，詢問服務內容與預約流程。</p></div><button class="outline-btn" id="chatOpen">詢問 AI 助理 ↗</button></section>
+</main>
+<footer><div class="brand"><span class="brandmark">B</span><span id="footerBrand">BlueTime 預約</span></div><span>© <span id="year"></span> Personal Booking. All rights reserved.</span></footer>
+
+<button class="chat-bubble" id="chatBubble" aria-label="開啟 AI 助理">✧</button>
+<section class="chat-panel hidden" id="chatPanel">
+  <div class="chat-head"><div><b>AI 預約小幫手</b><small>Gemini 智慧助理</small></div><button id="chatClose" aria-label="關閉">×</button></div>
+  <div class="chat-messages" id="chatMessages"><div class="bot-msg">你好！我可以協助你了解服務項目與預約流程。想詢問什麼呢？</div></div>
+  <form id="chatForm" class="chat-input"><input id="chatText" maxlength="1000" placeholder="輸入你的問題…" required><button>送出</button></form>
+</section>
+
+<div class="modal hidden" id="adminModal"><div class="modal-card admin-card"><button class="modal-x" id="adminClose">×</button><span class="eyebrow">ADMIN CONSOLE</span><h2>預約管理後台</h2><div id="adminLogin"><label>管理員密碼<input id="adminPassword" type="password" autocomplete="current-password" placeholder="輸入管理員密碼"></label><button class="primary-btn full" id="adminLoginBtn">登入後台</button><p class="privacy-note">密碼由網站管理者在伺服器環境變數中設定。</p></div><div id="adminContent" class="hidden"><div class="admin-stats" id="adminStats"></div><div class="admin-list" id="adminList"></div><button class="outline-btn" id="adminLogout">登出</button></div><div id="adminError" class="message"></div></div></div>
+<div class="toast hidden" id="toast"></div>
+<script src="/config.js"></script><script src="/firebase-config.js"></script><script src="/app.js"></script>
+</body></html>

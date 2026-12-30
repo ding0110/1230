@@ -1,0 +1,8 @@
+{
+  "name": "personal-booking-site",
+  "version": "1.0.0",
+  "private": true,
+  "description": "藍白色個人服務預約系統，含 Gemini AI 助理",
+  "scripts": { "start": "node server.js" },
+  "engines": { "node": ">=18" }
+}
